@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordweave — Link words, grow the chain</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">WORD<span>WEAVE</span></div>
+    <div class="hud-stats">
+      <div class="stat"><span class="label">SCORE</span><span class="value" id="hud-score">0</span></div>
+      <div class="stat"><span class="label">COMBO</span><span class="value" id="hud-combo">×1.0</span></div>
+      <div class="stat"><span class="label">LINKS</span><span class="value" id="hud-links">0</span></div>
+      <div class="stat"><span class="label">BEST</span><span class="value" id="hud-best">0</span></div>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-bar"><div id="timer-fill"></div></div>
+      <div class="timer-text"><span id="hud-time">90</span>s left</div>
+    </div>
+  </header>
+
+  <main id="board">
+    <section id="chain-panel" aria-label="The word chain">
+      <div class="panel-title">THE CHAIN <span id="chain-count"></span></div>
+      <div id="chain" class="chain"></div>
+      <div id="chain-words" class="chain-words"></div>
+      <div id="gain" class="gain" hidden></div>
+    </section>
+
+    <div id="message" class="message info" role="status"></div>
+
+    <section id="hand-panel" aria-label="Your word cards">
+      <div class="panel-title">YOUR CARDS — click a green card to link it <span id="swap-count"></span></div>
+      <div id="hand" class="hand"></div>
+      <button id="btn-fresh" class="fresh-btn" hidden>↻ Fresh chain — no word links here! (key B)</button>
+      <div class="hand-hint">Keys <b>1–5</b> play a card · <b>S</b> swaps the selected card · <b>B</b> fresh chain when stuck · <b>H</b> how to play · <b>R</b> new round</div>
+    </section>
+  </main>
+
+  <div id="overlay-title" class="overlay" hidden>
+    <div class="panel howto">
+      <h1>WORD<span>WEAVE</span></h1>
+      <p class="tagline">Link words. Grow the chain. Beat the clock.</p>
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Start:</b> the chain opens with one word, e.g. <b class="demo">GARDEN</b>.</li>
+        <li><b>Link:</b> play a card whose first letters match the chain's ending letters — at least <b>2 shared letters</b>. <b class="demo">DENIM</b> links onto <b class="demo">GARDEN</b> because they share <b class="demo gold">DEN</b> → <b class="demo">GARDENIM</b>. Shared letters count once.</li>
+        <li><b>Score:</b> every new letter is 10 points, every shared letter 25. Link fast for a speed bonus; link 4+ shared letters for a <b>GOLDEN LINK</b> worth +5 seconds.</li>
+        <li><b>Keep the chain alive:</b> green cards can link, grey cards cannot. Swap a dead card for −5 points (3 swaps a round). A miss breaks your combo.</li>
+        <li><b>Stuck?</b> If no word in the whole bank links onto the chain's ending, start a <b>fresh chain</b> — your score stays, only the combo resets.</li>
+        <li><b>Round:</b> 90 seconds. When the clock hits zero, your chain is scored.</li>
+      </ol>
+      <h2>The twist</h2>
+      <p>Every word you play <b>melts into</b> the last one — the chain is one long word you forge yourself. Long overlaps are the prize: hunt for the card that shares the most letters and watch the chain grow.</p>
+      <h2>Controls</h2>
+      <p>Mouse: click a card to play it, click ↻ on a card to swap it. Keyboard: <b>1–5</b> play · <b>S</b> swap selected · <b>B</b> fresh chain when stuck · <b>H</b> how to play · <b>R</b> new round · <b>Enter</b> start.</p>
+      <button id="btn-start" class="big-btn">▶ Start weaving</button>
+      <p class="best-line">Best chain score: <b id="title-best">0</b></p>
+    </div>
+  </div>
+
+  <div id="overlay-over" class="overlay" hidden>
+    <div class="panel results">
+      <h1>TIME'S UP!</h1>
+      <p class="tagline">Your chain is complete.</p>
+      <div class="final-score"><span id="final-score">0</span><span class="final-label">points</span></div>
+      <div id="final-chain" class="chain small"></div>
+      <dl class="stats">
+        <div><dt>Words linked</dt><dd id="stat-links">0</dd></div>
+        <div><dt>Longest chain</dt><dd id="stat-chain">0 letters</dd></div>
+        <div><dt>Best overlap</dt><dd id="stat-overlap">0 letters</dd></div>
+        <div><dt>Best combo</dt><dd id="stat-combo">×1.0</dd></div>
+        <div><dt>Longest word</dt><dd id="stat-word">—</dd></div>
+        <div><dt>Accuracy</dt><dd id="stat-accuracy">—</dd></div>
+      </dl>
+      <p id="new-best" class="new-best" hidden>★ New best score! ★</p>
+      <button id="btn-again" class="big-btn">↻ Weave again</button>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
